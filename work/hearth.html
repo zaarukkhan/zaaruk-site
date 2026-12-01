@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hearth — Matchmaking app concept | Zaaruk</title>
+<meta name="description" content="Hearth: A warm, human identity that makes matchmaking feel like meeting someone, not swiping. A concept project by Zaaruk, brand designer in Sri Lanka.">
+<link rel="canonical" href="https://zaaruk.com/work/hearth.html">
+<meta name="theme-color" content="#F3F2EE">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Zaaruk"><meta property="og:title" content="Hearth — Matchmaking app concept">
+<meta property="og:description" content="A warm, human identity that makes matchmaking feel like meeting someone, not swiping."><meta property="og:url" content="https://zaaruk.com/work/hearth.html">
+<meta property="og:image" content="https://zaaruk.com/img/work/hearth/01.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Funnel+Sans:wght@400;500&family=Instrument+Serif:ital@1&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<style>
+:root{--paper:#F3F2EE;--ink:#111214;--mute:#76766F;--line:rgba(17,18,20,.14);--violet:#5B2EFF;--lime:#C8F26B;--fd:'Funnel Display',system-ui,sans-serif;--fs:'Funnel Sans',system-ui,sans-serif;--it:'Instrument Serif',serif;--mono:'Azeret Mono',ui-monospace,monospace;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--fs);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}::selection{background:var(--violet);color:#fff}:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.wrap{padding:0 var(--pad);max-width:1280px;margin:0 auto}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:10;background:rgba(243,242,238,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px var(--fd);letter-spacing:-.02em}.logo svg{width:18px;height:18px;fill:currentColor}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--mute);transition:color .3s}.back:hover{color:var(--ink)}.back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font:500 15px var(--fs);transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#000}.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:#fff}
+.hero{padding:clamp(48px,8vw,110px) 0 clamp(36px,5vw,64px);text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font:500 12px var(--fs)}.pill svg{width:13px;height:13px;fill:var(--violet)}
+h1{font:700 clamp(54px,11vw,168px)/.92 var(--fd);letter-spacing:-.05em;margin-top:22px}
+.lead{max-width:34ch;margin:22px auto 0;color:var(--mute);font-size:clamp(18px,1.8vw,22px);line-height:1.4}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(20px,5vw,64px);margin-top:38px}
+.meta div{text-align:left}.meta small{display:block;color:var(--mute);margin-bottom:4px}.meta b{font:500 16px var(--fs)}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.g{display:grid;gap:clamp(12px,1.6vw,20px);padding-bottom:clamp(40px,6vw,80px)}
+.g figure{border-radius:clamp(14px,2vw,28px);overflow:hidden;background:#e9e8e3;justify-self:center;width:100%}
+.g figure.tall{max-width:min(100%,620px)}.g figure.sq{max-width:min(100%,780px)}
+.g img{display:block;width:100%;height:auto}
+.js .g figure{opacity:0;transform:translateY(46px) scale(.975);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
+.js .g figure.in{opacity:1;transform:none}
+.note{text-align:center;color:var(--mute);font-size:14px;padding-bottom:clamp(36px,5vw,64px)}.note a{text-decoration:underline;text-underline-offset:3px}
+.next{display:block;border-top:1px solid var(--line);padding:clamp(40px,6vw,80px) 0;text-align:center}
+.next small{color:var(--mute)}.next b{display:block;font:700 clamp(40px,7vw,96px)/1 var(--fd);letter-spacing:-.045em;margin-top:10px;transition:color .4s}.next:hover b{color:var(--violet)}
+.band{background:var(--violet);color:#fff;border-radius:clamp(22px,3vw,40px);padding:clamp(40px,6vw,80px) var(--pad);text-align:center;margin-bottom:clamp(36px,5vw,64px)}
+.band h2{font:700 clamp(32px,5vw,64px)/1.02 var(--fd);letter-spacing:-.04em}.band h2 i{font:italic 400 1.06em/1 var(--it);color:var(--lime);letter-spacing:-.02em}
+.band p{margin:14px 0 26px;opacity:.85}.band .btn{background:#fff;color:var(--ink)}
+footer{padding:0 0 40px;color:var(--mute);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.js .g figure{opacity:1;transform:none;transition:none}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ast" viewBox="0 0 100 100"><polygon points="43.5,16 56.5,10 56.5,84 43.5,90"/><polygon points="43.5,16 56.5,10 56.5,84 43.5,90" transform="rotate(90 50 50)"/><polygon points="43.5,20 56.5,14 56.5,80 43.5,86" transform="rotate(-45 50 50)"/><polygon points="43.5,0 56.5,-6 56.5,100 43.5,106" transform="rotate(45 50 50)"/></symbol></svg>
+<header><div class="wrap"><a class="logo" href="../index.html" aria-label="Zaaruk, home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>Zaaruk</a>
+<a class="back mono" href="../index.html#work"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All work</a>
+<a class="btn" href="https://cal.com/zaaruk-khan-qbibig/30min" target="_blank" rel="noopener">Book a free call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></header>
+<main>
+<section class="hero"><div class="wrap"><span class="pill"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>Concept · Matchmaking app</span>
+<h1>Hearth</h1><p class="lead">A warm, human identity that makes matchmaking feel like meeting someone, not swiping.</p>
+<div class="meta"><div><small class="mono">Sector</small><b>Matchmaking app</b></div><div><small class="mono">Scope</small><b>Brand &amp; visual identity</b></div><div><small class="mono">Type</small><b>Concept project</b></div></div>
+<div class="acts"><a class="btn ghost" href="https://dribbble.com/shots/27191510-Hearth-Social-Matchmaking-app-Branding-and-Visual-Identity" target="_blank" rel="noopener">View on Dribbble <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div></div></section>
+<section class="wrap g">
+<figure class="tall"><img src="../img/work/hearth/01.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 1 of 9" loading="eager"></figure>
+<figure class=""><img src="../img/work/hearth/02.webp" width="1400" height="788" alt="Hearth matchmaking app concept, image 2 of 9" loading="eager"></figure>
+<figure class=""><img src="../img/work/hearth/03.webp" width="1400" height="788" alt="Hearth matchmaking app concept, image 3 of 9" loading="lazy"></figure>
+<figure class="tall"><img src="../img/work/hearth/04.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 4 of 9" loading="lazy"></figure>
+<figure class="tall"><img src="../img/work/hearth/05.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 5 of 9" loading="lazy"></figure>
+<figure class=""><img src="../img/work/hearth/06.webp" width="1400" height="788" alt="Hearth matchmaking app concept, image 6 of 9" loading="lazy"></figure>
+<figure class=""><img src="../img/work/hearth/07.webp" width="1400" height="781" alt="Hearth matchmaking app concept, image 7 of 9" loading="lazy"></figure>
+<figure class=""><img src="../img/work/hearth/08.webp" width="1400" height="788" alt="Hearth matchmaking app concept, image 8 of 9" loading="lazy"></figure>
+<figure class=""><img src="../img/work/hearth/09.webp" width="1400" height="781" alt="Hearth matchmaking app concept, image 9 of 9" loading="lazy"></figure>
+</section>
+<p class="note wrap">Want something like this for your brand? <a href="https://cal.com/zaaruk-khan-qbibig/30min" target="_blank" rel="noopener">Book a free call</a>.</p>
+<div class="wrap"><a class="next" href="jolt.html"><small class="mono">Next project</small><b>Jolt</b></a>
+<div class="band"><h2>Ready for a brand people <i>remember?</i></h2><p>Tell me about your idea. I reply to every message the same day.</p><a class="btn" href="https://cal.com/zaaruk-khan-qbibig/30min" target="_blank" rel="noopener">Book a free call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Zaaruk. All rights reserved.</span><a href="mailto:hello@zaaruk.com">hello@zaaruk.com</a></div></footer>
+<script>(function(){var f=[].slice.call(document.querySelectorAll('.g figure'));if(!('IntersectionObserver' in window)){f.forEach(function(x){x.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});f.forEach(function(x){io.observe(x)})})();</script>
+</body></html>
