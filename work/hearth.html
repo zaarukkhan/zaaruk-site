@@ -46,6 +46,11 @@ h1{font:700 clamp(54px,11vw,168px)/.92 var(--fd);letter-spacing:-.05em;margin-to
 .band p{margin:14px 0 26px;opacity:.85}.band .btn{background:#fff;color:var(--ink)}
 footer{padding:0 0 40px;color:var(--mute);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.js .g figure{opacity:1;transform:none;transition:none}}
+.g{--gg:clamp(12px,1.6vw,20px)}
+.g .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:var(--gg)}
+.g .row figure{flex:0 0 calc((100% - 2*var(--gg))/3);width:auto;max-width:none;border-radius:clamp(10px,1.5vw,22px)}
+.g .row.c4 figure{flex-basis:calc((100% - 3*var(--gg))/4)}
+@media (max-width:560px){.g .row figure,.g .row.c4 figure{flex-basis:calc((100% - var(--gg))/2)}}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ast" viewBox="0 0 100 100"><polygon points="43.5,16 56.5,10 56.5,84 43.5,90"/><polygon points="43.5,16 56.5,10 56.5,84 43.5,90" transform="rotate(90 50 50)"/><polygon points="43.5,20 56.5,14 56.5,80 43.5,86" transform="rotate(-45 50 50)"/><polygon points="43.5,0 56.5,-6 56.5,100 43.5,106" transform="rotate(45 50 50)"/></symbol></svg>
 <header><div class="wrap"><a class="logo" href="../index.html" aria-label="Zaaruk, home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>Zaaruk</a>
@@ -57,11 +62,13 @@ footer{padding:0 0 40px;color:var(--mute);font-size:14px}footer .wrap{display:fl
 <div class="meta"><div><small class="mono">Sector</small><b>Matchmaking app</b></div><div><small class="mono">Scope</small><b>Brand &amp; visual identity</b></div><div><small class="mono">Type</small><b>Concept project</b></div></div>
 <div class="acts"><a class="btn ghost" href="https://dribbble.com/shots/27191510-Hearth-Social-Matchmaking-app-Branding-and-Visual-Identity" target="_blank" rel="noopener">View on Dribbble <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div></div></section>
 <section class="wrap g">
-<figure class="tall"><img src="../img/work/hearth/01.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 1 of 9" loading="eager"></figure>
+<div class="row c3">
+<figure><img src="../img/work/hearth/01.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 1 of 9" loading="eager"></figure>
+<figure><img src="../img/work/hearth/04.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 4 of 9" loading="lazy"></figure>
+<figure><img src="../img/work/hearth/05.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 5 of 9" loading="lazy"></figure>
+</div>
 <figure class=""><img src="../img/work/hearth/02.webp" width="1400" height="788" alt="Hearth matchmaking app concept, image 2 of 9" loading="eager"></figure>
 <figure class=""><img src="../img/work/hearth/03.webp" width="1400" height="788" alt="Hearth matchmaking app concept, image 3 of 9" loading="lazy"></figure>
-<figure class="tall"><img src="../img/work/hearth/04.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 4 of 9" loading="lazy"></figure>
-<figure class="tall"><img src="../img/work/hearth/05.webp" width="1080" height="1350" alt="Hearth matchmaking app concept, image 5 of 9" loading="lazy"></figure>
 <figure class=""><img src="../img/work/hearth/06.webp" width="1400" height="788" alt="Hearth matchmaking app concept, image 6 of 9" loading="lazy"></figure>
 <figure class=""><img src="../img/work/hearth/07.webp" width="1400" height="781" alt="Hearth matchmaking app concept, image 7 of 9" loading="lazy"></figure>
 <figure class=""><img src="../img/work/hearth/08.webp" width="1400" height="788" alt="Hearth matchmaking app concept, image 8 of 9" loading="lazy"></figure>
