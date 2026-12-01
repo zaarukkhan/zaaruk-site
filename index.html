@@ -174,7 +174,7 @@ header{transition:background .4s,backdrop-filter .4s}header.sc{background:rgba(2
 .inset span{position:absolute;left:6px;bottom:5px;color:#fff;font:700 11px var(--fd);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 /* left */
 .c-list{left:5%;top:4%;width:290px;--dx:0px}
-.c-list .row2{display:flex;gap:10px;align-items:center;margin-top:12px;padding:8px;border-radius:12px;background:var(--lime)}
+.c-list .row2{text-decoration:none;color:inherit;transition:filter .25s,transform .25s;display:flex;gap:10px;align-items:center;margin-top:12px;padding:8px;border-radius:12px;background:var(--lime)}
 .c-list .row2 b{display:block;font:700 13px var(--fd)}
 .c-tag{left:3%;top:38%;padding:8px 14px;border-radius:99px;background:var(--ink);color:#fff;font:500 12px var(--fs);display:flex;align-items:center;gap:8px;border:0}
 .c-tag .ast{fill:var(--lime)}
@@ -186,12 +186,19 @@ header{transition:background .4s,backdrop-filter .4s}header.sc{background:rgba(2
 .c-call .ic{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .c-call .ic svg{width:16px;height:16px;stroke:var(--violet);fill:none;stroke-width:2}
 .c-call .m{color:rgba(255,255,255,.75)}
+.c-call{text-decoration:none}.c-call:hover{filter:brightness(1.08)}
+.c-list .row2:hover{filter:brightness(.97);transform:translateX(2px)}
 .c-call .now{margin-left:auto;align-self:flex-start;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--lime);color:var(--ink)}
 .c-table{right:2%;top:30%;width:360px;z-index:1}
 .c-table .tabs{display:flex;gap:6px;align-items:center;margin:12px 0 6px;font-size:12px}
-.c-table .tabs span{padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
-.c-table .tabs span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.trow{display:grid;grid-template-columns:36px 1fr 1fr 1fr;gap:10px;align-items:center;padding:8px;border-radius:12px;transition:background .3s}
+.c-table .tabs button{font:inherit;color:inherit;background:transparent;cursor:pointer;padding:3px 10px;border-radius:99px;border:1px solid var(--line);transition:background .25s,color .25s,border-color .25s}
+.c-table .tabs button:hover{border-color:var(--ink)}
+.c-table .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.c-table .tabs button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.c-table .rows{min-height:158px}
+.trow[hidden],.rows-note[hidden]{display:none}
+.rows-note{margin:10px 8px 0;color:var(--mute);font-size:12px}
+.trow{display:grid;grid-template-columns:36px 1fr 1fr;gap:10px;align-items:center;padding:8px;border-radius:12px;transition:background .3s}
 .trow:hover{background:rgba(91,46,255,.07)}
 .trow img{width:32px;height:32px;border-radius:50%;object-fit:cover}
 .trow small{display:block;color:var(--mute);font-size:10px}
@@ -531,7 +538,7 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
     <div class="arc" aria-hidden="true"></div><div class="arc b" aria-hidden="true"></div>
 
     <div class="ui c-list bob" data-d="2" data-p="-10"><div class="t"><svg class="ast" viewBox="0 0 100 100"><use href="#ast"/></svg>20+ brands in 6 years</div>
-      <div class="row2"><img class="thumb" src="img/bare-earth.webp" alt=""><div><b>Bare Earth</b><span class="m" style="color:var(--ink);opacity:.7">Skincare · Concept</span></div></div></div>
+      <a class="row2" href="work/bare-earth.html" target="_blank" rel="noopener"><img class="thumb" src="img/bare-earth.webp" alt=""><div><b>Bare Earth</b><span class="m" style="color:var(--ink);opacity:.7">Skincare · Concept</span></div></a></div>
     <div class="ui c-tag" data-d="3" data-p="-6"><svg class="ast" viewBox="0 0 100 100"><use href="#ast"/></svg>Strategy first</div>
     <div class="ui c-stat bob d2" data-d="4" data-p="-14"><div class="t" style="font-size:15px">Content.</div><div class="m" style="margin-top:10px">Reels shipped</div><div class="big">100</div><a href="https://www.instagram.com/zaaruk_khan/" target="_blank" rel="noopener">Watch reels</a></div>
 
@@ -542,12 +549,16 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
 
-    <div class="ui c-call bob d3" data-d="2" data-p="-10"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span><div><div class="t">Free intro call</div><div class="m">30 min · free · online</div></div><span class="now">Open</span></div>
+    <a class="ui c-call bob d3" href="https://cal.com/zaaruk-khan-qbibig/30min" target="_blank" rel="noopener" aria-label="Book a free 30 minute intro call" data-d="2" data-p="-10"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span><div><div class="t">Free intro call</div><div class="m">30 min · free · online</div></div><span class="now">Open</span></a>
     <div class="ui c-table" data-d="3" data-p="-16"><div class="t"><svg class="ast" viewBox="0 0 100 100" style="color:var(--violet)"><use href="#ast"/></svg>Concept work</div>
-      <div class="tabs"><span class="m">Filter</span><span class="on">Identity</span><span>Web</span></div>
-      <a class="trow" href="work/krea.html" target="_blank" rel="noopener"><img src="img/krea.webp" alt=""><div><small>Project</small><b>Krea</b></div><div><small>Sector</small><b>Real estate</b></div><div><small>Scope</small><b>Concept</b></div></a>
-      <a class="trow" href="work/gratia.html" target="_blank" rel="noopener"><img src="img/gratia.webp" alt=""><div><small>Project</small><b>Gratia</b></div><div><small>Sector</small><b>Furniture</b></div><div><small>Scope</small><b>Concept</b></div></a>
-      <a class="trow" href="work/luxride.html" target="_blank" rel="noopener"><img src="img/luxride.webp" alt=""><div><small>Project</small><b>Luxride</b></div><div><small>Sector</small><b>Car rental</b></div><div><small>Scope</small><b>Concept</b></div></a>
+      <div class="tabs" role="tablist" aria-label="Filter concept work"><button type="button" role="tab" class="on" aria-selected="true" data-f="id">Identity</button><button type="button" role="tab" aria-selected="false" data-f="web">Web</button></div>
+      <div class="rows">
+      <a class="trow" data-k="id" href="work/krea.html" target="_blank" rel="noopener"><img src="img/krea.webp" alt=""><div><small>Project</small><b>Krea</b></div><div><small>Sector</small><b>Real estate</b></div></a>
+      <a class="trow" data-k="id" href="work/gratia.html" target="_blank" rel="noopener"><img src="img/gratia.webp" alt=""><div><small>Project</small><b>Gratia</b></div><div><small>Sector</small><b>Furniture</b></div></a>
+      <a class="trow" data-k="id" href="work/jolt.html" target="_blank" rel="noopener"><img src="img/jolt.webp" alt=""><div><small>Project</small><b>Jolt</b></div><div><small>Sector</small><b>Energy drink</b></div></a>
+      <a class="trow" data-k="web" href="work/luxride.html" target="_blank" rel="noopener" hidden><img src="img/luxride.webp" alt=""><div><small>Project</small><b>Luxride</b></div><div><small>Sector</small><b>Car rental</b></div></a>
+      <p class="rows-note" data-k="web" hidden>More web concepts coming soon.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1029,5 +1040,6 @@ addEventListener('resize',function(){if(links.classList.contains('on'))geo()});
 
 })();
 </script>
+<script>(function(){var t=document.querySelector('.c-table');if(!t)return;var b=[].slice.call(t.querySelectorAll('.tabs button')),r=[].slice.call(t.querySelectorAll('[data-k]'));b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-f');b.forEach(function(y){var on=y===x;y.classList.toggle('on',on);y.setAttribute('aria-selected',on?'true':'false')});r.forEach(function(e){e.hidden=e.getAttribute('data-k')!==f})})})})();</script>
 </body>
 </html>
