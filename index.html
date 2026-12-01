@@ -440,6 +440,10 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
 .bento.hs-track.native{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:auto;touch-action:auto;perspective:900px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .hs-track.native::-webkit-scrollbar{display:none}
 .native .hs-rail{padding:0 12vw;transform:none!important}
+/* hit-testing breaks inside a preserve-3d rail in Chrome, so the depth lives on the rail itself (flat) */
+.bento.hs-track.native{perspective:none}
+.native .hs-rail{transform-style:flat;perspective:900px}
+@media (max-width:900px){.native .hs-rail{perspective:800px}}
 .native .card2{scroll-snap-align:center;transition:none}
 .native .card2 a,.native a.card2{-webkit-tap-highlight-color:transparent}
 /* ---------- mobile hero: keep everything on screen and calm */
@@ -472,7 +476,6 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
 @media (prefers-reduced-motion:reduce){#top .avail{transition:none!important;transform:none!important;opacity:1!important;filter:none!important}}
 .bento.hs-track.native{cursor:grab}
 .bento.hs-track.native.grabbing{cursor:grabbing}
-.native.grabbing a{pointer-events:none}
 .hs-ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:4px}
 .hs-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,transform .5s cubic-bezier(.16,1,.3,1)}
 .hs-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -887,7 +890,7 @@ if(NATIVE){
  requestAnimationFrame(function(){tr.scrollLeft=0;paint()});
  var idle,lastTouch=0,vis2=false;
  new IntersectionObserver(function(e){vis2=e[0].isIntersecting;if(vis2)paint()},{threshold:.2}).observe(tr);
- function paint(){var vw=innerWidth;for(var i=0;i<all.length;i++){var r=all[i].getBoundingClientRect();if(r.right<-100||r.left>vw+100)continue;
+ function paint(){var vw=innerWidth;rail.style.perspectiveOrigin=(vw/2-rail.getBoundingClientRect().left).toFixed(1)+'px 50%';for(var i=0;i<all.length;i++){var r=all[i].getBoundingClientRect();if(r.right<-100||r.left>vw+100)continue;
   var d=((r.left+r.width/2)-vw/2)/(vw/2);d=Math.max(-1.3,Math.min(1.3,d));
   all[i].style.transform='translateZ('+(-Math.abs(d)*70).toFixed(1)+'px) rotateY('+(-d*14).toFixed(2)+'deg)';
   if(im2[i])im2[i].style.translate=(d*-16).toFixed(1)+'px 0'}}
