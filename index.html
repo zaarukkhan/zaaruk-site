@@ -546,7 +546,7 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
 
     <div class="ui hero-card deck deal" id="deck" data-d="0" data-p="4">
       <a class="dk p1" href="work/jolt.html" target="_blank" rel="noopener"><img src="img/jolt.webp" alt="Jolt energy drink can on a teal background"><div class="hd"><b>Jolt</b><span>Energy drink · Concept</span></div></a>
-      <a class="dk p2" href="work/luxride.html" target="_blank" rel="noopener"><img src="img/luxride.webp" alt="Luxride landing page on a laptop"><div class="hd"><b>Luxride</b><span>Car rental · Web concept</span></div></a>
+      <a class="dk p2" href="work/krea.html" target="_blank" rel="noopener"><img src="img/krea.webp" alt="Krea real estate brand: the wordmark on a stone wall in a sunlit lobby" style="object-position:52% 50%"><div class="hd"><b>Krea</b><span>Real estate · Concept</span></div></a>
       <a class="dk p0" href="work/hearth.html" target="_blank" rel="noopener"><img src="img/hearth.webp" alt="Hearth brand identity: a woman in a yellow coat with the pink Hearth ribbon"><div class="hd"><b>Hearth</b><span>Matchmaking app · Concept</span></div></a>
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
@@ -974,7 +974,7 @@ var hd=document.querySelector('header');addEventListener('scroll',function(){hd.
 /* deck: rotate featured card */
 (function(){
 var d=document.getElementById('deck'),cs=[].slice.call(d.querySelectorAll('.dk')),dots=[].slice.call(d.querySelectorAll('.dots i')),order=[2,0,1],cur=0,tm;
-// order maps logical slot -> card index; cards: 0 Jolt,1 Luxride,2 Hearth
+// order maps logical slot -> card index; cards: 0 Jolt,1 Krea,2 Hearth
 function paint(){var f=order[cur%3],l=order[(cur+2)%3],r=order[(cur+1)%3];cs.forEach(function(c,i){c.classList.remove('p0','p1','p2');c.classList.add(i===f?'p0':i===l?'p1':'p2')});dots.forEach(function(x,i){x.classList.toggle('on',i===cur%3)})}
 function go(n){cur=(n+3)%3;paint();restart()}
 function restart(){clearInterval(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setInterval(function(){go(cur+1)},4200)}
