@@ -939,6 +939,10 @@ if(NATIVE){
  var step=function(dir){stepTo(dir)};
  var bp=document.getElementById('hsp'),bn=document.getElementById('hsn');if(bp){bp.addEventListener('click',function(){step(-1)});bn.addEventListener('click',function(){step(1)})}
  tr.setAttribute('tabindex','0');tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+ // safety net: a vertical wheel/trackpad scroll over the strip must always move the page. If the browser swallows it, forward it.
+ tr.addEventListener('wheel',function(e){if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+  var y=scrollY,dy=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+  setTimeout(function(){if(scrollY===y)scrollBy({top:dy,behavior:'instant'})},150)},{passive:true});
  tr.addEventListener('mouseenter',function(){lastTouch=Date.now()});tr.addEventListener('mousemove',function(){lastTouch=Date.now()});
  return;
 }
