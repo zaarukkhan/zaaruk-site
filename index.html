@@ -502,10 +502,6 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
 @keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-width:900px){#clients.pin{height:135vh}.pin-inner{top:64px;height:calc(100vh - 64px)}#clients .mapwrap{height:auto;aspect-ratio:1.5/1}.pin-hint{display:none}}
 @media (prefers-reduced-motion:reduce){#clients.pin{height:auto}.pin-inner{position:static;height:auto}}
-.hero-loop{position:absolute;right:-19%;top:-1%;left:auto;width:max(1150px,92vw);height:auto;aspect-ratio:16/9;object-fit:contain;mix-blend-mode:multiply;opacity:.8;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent 42%,#000 58%);mask-image:linear-gradient(90deg,transparent 42%,#000 58%)}
-#top>*:not(.hero-loop){position:relative;z-index:1}
-@media (max-width:700px){.hero-loop{right:-37vw;top:12vw;width:150vw;opacity:.42}}
-@media (prefers-reduced-motion:reduce){.hero-loop{display:none}}
 </style>
 </head>
 <body>
@@ -529,7 +525,6 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
 
 <main>
 <section id="top">
-  <video class="hero-loop" src="img/hero-loop.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap" style="width:100%">
     <span class="pill"><i><svg viewBox="0 0 100 100"><use href="#ast"/></svg></i>Completed: 100 reels in 100 days</span>
     <h1 id="hh">Brand design for<br>founders who <span class="it">mean it.</span></h1>
