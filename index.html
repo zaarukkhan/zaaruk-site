@@ -414,9 +414,6 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
 .links.on path{stroke-dashoffset:0}
 .links circle{fill:#5B2EFF;opacity:0;transition:opacity .6s}.links.on circle{opacity:1}
 .links circle.h{fill:none;stroke:#5B2EFF;stroke-width:1.2}
-/* soft spotlight that follows the cursor */
-#top .spot{position:absolute;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(closest-side,rgba(91,46,255,.12),rgba(200,242,107,.06) 55%,transparent);pointer-events:none;z-index:-1;opacity:0;transition:opacity 1s}
-#top:hover .spot{opacity:1}
 @media (max-width:1020px){.links{display:none}}
 @media (prefers-reduced-motion:reduce){.pill,.wi,#top .sub,#top .cta-row .btn,.arc,.ui{transition:none!important;transform:none!important;opacity:1!important;filter:none!important}}
 
@@ -542,7 +539,6 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
     <div class="cta-row"><a class="btn" href="https://cal.com/zaaruk-khan-qbibig/30min" target="_blank" rel="noopener">Book a free call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#work">See the work</a></div>
     <p class="avail mono">Taking new projects now · Same-day replies</p>
   </div>
-  <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="scene" id="scene">
     <svg class="links" id="links" aria-hidden="true"></svg>
     <div class="arc" aria-hidden="true"></div><div class="arc b" aria-hidden="true"></div>
@@ -995,7 +991,7 @@ paint();setTimeout(restart,1600);
 })();
 /* ===== HERO opening sequence + cursor depth + scroll exit ===== */
 (function(){
-var top=document.getElementById('top'),sc=document.getElementById('scene'),els=[].slice.call(sc.querySelectorAll('.ui')),deck=document.getElementById('deck'),links=document.getElementById('links'),spot=document.getElementById('spot');
+var top=document.getElementById('top'),sc=document.getElementById('scene'),els=[].slice.call(sc.querySelectorAll('.ui')),deck=document.getElementById('deck'),links=document.getElementById('links');
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 1. headline: each word rises out of its own mask, rotated, in sequence
 var h=document.getElementById('hh'),n=0;
@@ -1038,7 +1034,7 @@ if(!sparkRun){sparkRun=true;requestAnimationFrame(sparks)}
 var tx=0,ty=0,x=0,y=0,mx=0,my=0,sx=0,sy=0,on=false;
 function f(){x+=(tx-x)*.06;y+=(ty-y)*.06;sx+=(mx-sx)*.12;sy+=(my-sy)*.12;
  els.forEach(function(el){var p=+el.dataset.p||0;el.style.setProperty('--dx',(x*p*2).toFixed(2)+'px');el.style.setProperty('--dy',(y*p).toFixed(2)+'px')});
- spot.style.transform='translate3d('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px,0)';if(links.classList.contains('on'))geo();
+if(links.classList.contains('on'))geo();
  if(Math.abs(tx-x)>.0005||Math.abs(ty-y)>.0005||Math.abs(mx-sx)>.5)requestAnimationFrame(f);else on=false}
 if(matchMedia('(hover:hover)').matches&&!reduce){
  top.addEventListener('mousemove',function(e){var r=top.getBoundingClientRect();tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;mx=e.clientX-r.left;my=e.clientY-r.top;if(!on){on=true;requestAnimationFrame(f)}});
