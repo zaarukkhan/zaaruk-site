@@ -379,6 +379,8 @@ footer{margin-top:clamp(64px,8vw,110px);overflow:hidden}
 .wk .vis img{transform:scale(calc(var(--z,1)*var(--h,1)));transition:none}
 .wk:hover .vis img{--h:1.045;transform:scale(calc(var(--z,1)*var(--h,1)))}
 .wk .vis img{transition:--h 0s}
+.wk .vis video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none;transform:scale(var(--z,1))}
+.wk .vis video.on{opacity:1}
 .w{display:inline-block;transition:none}
 .band{transform-origin:50% 100%}
 
@@ -841,7 +843,7 @@ function frame(){
    p=cl((vh*1.0-el.closest('section').getBoundingClientRect().top)/(vh*.85));e=eio(p);
    el.style.clipPath='circle('+(8+e*92).toFixed(2)+'% at 66% 48%)';el.style.transform='scale('+(.94+.06*e).toFixed(4)+')';break;
   case 'reel':// WORK: the strip is pulled in from the right like film off a spool; each frame swings flat, its picture settles from a push-in
-   if(!it.cards){it.cards=[].slice.call(el.querySelectorAll('.card2'));it.im=it.cards.map(function(c){return c.querySelector('.vis img')});it.tx=it.cards.map(function(c){return c.querySelector('.tx')})}
+   if(!it.cards){it.cards=[].slice.call(el.querySelectorAll('.card2'));it.im=it.cards.map(function(c){var m=c.querySelector('.vis img'),v=c.querySelector('.vis video');return v?{style:{set scale(x){m.style.scale=x;v.style.scale=x}}}:m});it.tx=it.cards.map(function(c){return c.querySelector('.tx')})}
    p=cl((vh*.9-r.top)/(vh*.66));var W=innerWidth;
    for(var j=0;j<it.cards.length;j++){var lp=cl((p-j*.085)/.66),be=eio(lp),inv=1-be,cd=it.cards[j];
     if(lp>=1){cd.style.translate='none';cd.style.rotate='none';cd.style.opacity='1';if(it.im[j])it.im[j].style.scale='1';if(it.tx[j]){it.tx[j].style.opacity='1';it.tx[j].style.translate='none'}continue}
@@ -1041,5 +1043,29 @@ addEventListener('resize',function(){if(links.classList.contains('on'))geo()});
 })();
 </script>
 <script>(function(){var t=document.querySelector('.c-table');if(!t)return;var b=[].slice.call(t.querySelectorAll('.tabs button')),r=[].slice.call(t.querySelectorAll('[data-k]'));b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-f');b.forEach(function(y){var on=y===x;y.classList.toggle('on',on);y.setAttribute('aria-selected',on?'true':'false')});r.forEach(function(e){e.hidden=e.getAttribute('data-k')!==f})})})})();</script>
+<script>
+(function(){
+ var slugs={krea:1,hearth:1,jolt:1,gratia:1,'bare-earth':1};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var cards=[].slice.call(document.querySelectorAll('.card2.wk'));
+ cards.forEach(function(c){
+  var m=(c.getAttribute('href')||'').match(/work\/([\w-]+)\.html/);if(!m||!slugs[m[1]])return;
+  var vis=c.querySelector('.vis');if(!vis)return;
+  var v=document.createElement('video');
+  v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
+  v.dataset.src='img/cover/'+m[1]+'.mp4';
+  v.addEventListener('playing',function(){v.classList.add('on')});
+  vis.appendChild(v);
+ });
+ var vids=[].slice.call(document.querySelectorAll('.wk .vis video'));
+ if(!vids.length||!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  var v=e.target;
+  if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+  else{v.pause()}
+ })},{threshold:.35});
+ vids.forEach(function(v){io.observe(v)});
+})();
+</script>
 </body>
 </html>
